@@ -1,0 +1,2413 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ميم كيكس | MEEM CAKES — Quality Before Anything Else</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- React, ReactDOM & Babel Standalone for Single-File HTML Execution -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    :root {
+      --bg-canvas: #FAF8F9;
+      --bg-card: #F2EEF4;
+      --brand-lavender: #9B8BA4;
+      --brand-lavender-dark: #82718C;
+      --accent-gold: #C8A464;
+      --ink-primary: #2E2433;
+      --ink-plum: #5A4663;
+    }
+
+    body {
+      background-color: #FAF8F9;
+      color: #2E2433;
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    .font-arabic-serif {
+      font-family: 'Amiri', serif;
+    }
+
+    .font-english-serif {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .font-grotesk {
+      font-family: 'Space Grotesk', 'IBM Plex Sans Arabic', sans-serif;
+    }
+
+    ::-webkit-scrollbar {
+      width: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF8F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C8BCCF;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #9B8BA4;
+    }
+
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(2deg); }
+    }
+
+    .animate-float-gentle {
+      animation: floatGentle 5s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect, useRef, useMemo } = React;
+
+    // ========================================================================
+    // 1. CLEAN INLINE SVG ICONS (ZERO EXTERNAL ICON DEPENDENCY FAILURES)
+    // ========================================================================
+    const Icon = ({ name, className = 'w-4 h-4' }) => {
+      const icons = {
+        bag: (
+          <>
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+            <path d="M3 6h18" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
+          </>
+        ),
+        sparkles: (
+          <>
+            <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z" />
+            <path d="M5 3v4" />
+            <path d="M19 17v4" />
+            <path d="M3 5h4" />
+            <path d="M17 19h4" />
+          </>
+        ),
+        calendar: (
+          <>
+            <rect width="18" height="18" x="3" y="4" rx="2" ry="2" />
+            <line x1="16" x2="16" y1="2" y2="6" />
+            <line x1="8" x2="8" y1="2" y2="6" />
+            <line x1="3" x2="21" y1="10" y2="10" />
+          </>
+        ),
+        clock: (
+          <>
+            <circle cx="12" cy="12" r="10" />
+            <polyline points="12 6 12 12 16 14" />
+          </>
+        ),
+        check: <polyline points="20 6 9 17 4 12" />,
+        plus: (
+          <>
+            <path d="M5 12h14" />
+            <path d="M12 5v14" />
+          </>
+        ),
+        minus: <path d="M5 12h14" />,
+        trash: (
+          <>
+            <path d="M3 6h18" />
+            <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+            <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+          </>
+        ),
+        x: (
+          <>
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </>
+        ),
+        search: (
+          <>
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </>
+        ),
+        pin: (
+          <>
+            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+            <circle cx="12" cy="10" r="3" />
+          </>
+        ),
+        message: (
+          <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+        ),
+        shield: (
+          <>
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" />
+            <path d="m9 12 2 2 4-4" />
+          </>
+        ),
+        info: (
+          <>
+            <circle cx="12" cy="12" r="10" />
+            <path d="M12 16v-4" />
+            <path d="M12 8h.01" />
+          </>
+        ),
+        globe: (
+          <>
+            <circle cx="12" cy="12" r="10" />
+            <line x1="2" x2="22" y1="12" y2="12" />
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+          </>
+        ),
+        cake: (
+          <>
+            <path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8" />
+            <path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1" />
+            <path d="M2 21h20" />
+            <path d="M7 8v3" />
+            <path d="M12 8v3" />
+            <path d="M17 8v3" />
+            <path d="M7 4h.01" />
+            <path d="M12 4h.01" />
+            <path d="M17 4h.01" />
+          </>
+        ),
+        copy: (
+          <>
+            <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+            <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+          </>
+        ),
+      };
+
+      return (
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.9"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className={className}
+        >
+          {icons[name]}
+        </svg>
+      );
+    };
+
+    // ========================================================================
+    // 2. BI-DIRECTIONAL CONTINUOUS SCROLL REVEAL HOOK & WRAPPER
+    // ========================================================================
+    const useBiDirectionalReveal = () => {
+      const ref = useRef(null);
+      const [isVisible, setIsVisible] = useState(false);
+
+      useEffect(() => {
+        const el = ref.current;
+        if (!el) return;
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                setIsVisible(true);
+              } else {
+                setIsVisible(false);
+              }
+            });
+          },
+          {
+            threshold: 0.12,
+            rootMargin: '0px 0px -30px 0px',
+          }
+        );
+
+        observer.observe(el);
+        return () => observer.disconnect();
+      }, []);
+
+      return { ref, isVisible };
+    };
+
+    const RevealSection = ({ children, className = '', delay = 0 }) => {
+      const { ref, isVisible } = useBiDirectionalReveal();
+
+      return (
+        <div
+          ref={ref}
+          style={{ transitionDelay: `${delay}ms` }}
+          className={`transition-all duration-700 ease-out transform ${
+            isVisible
+              ? 'opacity-100 translate-y-0 scale-100'
+              : 'opacity-0 translate-y-7 scale-[0.985]'
+          } ${className}`}
+        >
+          {children}
+        </div>
+      );
+    };
+
+    // ========================================================================
+    // 3. AUTHENTIC MEEM CAKES SVG BRAND CREST & SCALLOPED DIVIDERS
+    // ========================================================================
+    const MeemCakesCrest = ({ light = true, size = 'md' }) => {
+      const strokeColor = light ? '#FFFFFF' : '#2E2433';
+      const textColor = light ? 'text-white' : 'text-[#2E2433]';
+      const subTextColor = light ? 'text-white/90' : 'text-[#5A4663]';
+      const goldAccent = '#C8A464';
+
+      const scaleClasses =
+        size === 'sm'
+          ? 'scale-90 origin-right'
+          : size === 'lg'
+          ? 'scale-105'
+          : 'scale-100';
+
+      return (
+        <div className={`inline-flex items-center gap-3.5 select-none ${scaleClasses}`} dir="ltr">
+          {/* Minimalist Drip Cake Outline SVG */}
+          <svg
+            width="48"
+            height="54"
+            viewBox="0 0 64 72"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            className="shrink-0"
+          >
+            <path
+              d="M32 7C32 7 29.5 11 32 13.5C34.5 11 32 7 32 7Z"
+              stroke={goldAccent}
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <line
+              x1="32"
+              y1="14"
+              x2="32"
+              y2="21"
+              stroke={strokeColor}
+              strokeWidth="1.8"
+              strokeLinecap="round"
+            />
+            <path
+              d="M19 21H45C46.6569 21 48 22.3431 48 24V36H16V24C16 22.3431 17.3431 21 19 21Z"
+              stroke={strokeColor}
+              strokeWidth="1.8"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M16 25.5C18.5 25.5 19.5 29.5 21.5 29.5C23.5 29.5 24 26 26.5 26C29 26 29.5 31.5 32 31.5C34.5 31.5 35 26.5 37.5 26.5C40 26.5 40.5 29.5 42.5 29.5C44.5 29.5 45.5 25.5 48 25.5"
+              stroke={strokeColor}
+              strokeWidth="1.6"
+              strokeLinecap="round"
+            />
+            <path
+              d="M11 36H53C54.6569 36 56 37.3431 56 39V55H8V39C8 37.3431 9.34315 36 11 36Z"
+              stroke={strokeColor}
+              strokeWidth="1.8"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M8 41C11 41 12 46.5 14.5 46.5C17 46.5 18 41.5 21 41.5C24 41.5 25 48.5 28 48.5C31 48.5 32 42 35 42C38 42 39 47.5 42 47.5C45 47.5 46 41.5 49 41.5C52 41.5 53 45 56 45"
+              stroke={strokeColor}
+              strokeWidth="1.6"
+              strokeLinecap="round"
+            />
+            <path
+              d="M4 55H60"
+              stroke={strokeColor}
+              strokeWidth="2"
+              strokeLinecap="round"
+            />
+            <path
+              d="M27 55L25 63H39L37 55"
+              stroke={strokeColor}
+              strokeWidth="1.7"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M19 63H45"
+              stroke={strokeColor}
+              strokeWidth="1.9"
+              strokeLinecap="round"
+            />
+          </svg>
+
+          {/* Typography + Perched Butterfly */}
+          <div className="relative flex flex-col items-center">
+            <svg
+              width="24"
+              height="20"
+              viewBox="0 0 32 26"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              className="absolute -top-3.5 -right-4 animate-float-gentle"
+            >
+              <path
+                d="M16 14C13 8 5 4 3 9C1.5 13 7 16 14 15.5C9 17 6 21 9 23C12 24.5 15 20 16 16"
+                stroke={strokeColor}
+                strokeWidth="1.4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M16 14C19 8 27 4 29 9C30.5 13 25 16 18 15.5C23 17 26 21 23 23C20 24.5 17 20 16 16"
+                stroke={strokeColor}
+                strokeWidth="1.4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M16 10V19M14.5 7.5L16 10L17.5 7.5"
+                stroke={goldAccent}
+                strokeWidth="1.2"
+                strokeLinecap="round"
+              />
+            </svg>
+
+            <span
+              className={`font-english-serif text-2xl sm:text-3xl font-bold tracking-[0.14em] leading-none ${textColor}`}
+            >
+              MEEM
+            </span>
+            <span
+              className={`font-grotesk text-[10px] sm:text-[11px] font-medium tracking-[0.42em] mt-1 pl-1 ${subTextColor}`}
+            >
+              C A K E S
+            </span>
+            <span
+              className={`font-english-serif italic text-[10px] sm:text-[11px] mt-1 tracking-wide ${
+                light ? 'text-[#F5E6C8]' : 'text-[#9B8BA4]'
+              }`}
+            >
+              Quality Before Anything Else
+            </span>
+          </div>
+        </div>
+      );
+    };
+
+    const ScallopedLavenderDivider = ({ flip = false }) => (
+      <div
+        className={`w-full overflow-hidden leading-none select-none pointer-events-none ${
+          flip ? 'rotate-180' : ''
+        }`}
+      >
+        <svg
+          viewBox="0 0 1440 54"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          className="w-full h-7 sm:h-11 md:h-13"
+          preserveAspectRatio="none"
+        >
+          <path
+            d="M0,18 C60,36 120,6 180,22 C240,38 300,8 360,24 C420,40 480,10 540,22 C600,34 660,6 720,24 C780,42 840,12 900,24 C960,36 1020,8 1080,22 C1140,36 1200,10 1260,24 C1320,38 1380,12 1440,22 L1440,54 L0,54 Z"
+            fill="#C8A464"
+            fillOpacity="0.28"
+          />
+          <path
+            d="M0,22 C55,40 115,10 175,26 C235,42 295,12 355,28 C415,44 475,14 535,26 C595,38 655,10 715,28 C775,46 835,16 895,28 C955,40 1015,12 1075,26 C1135,40 1195,14 1255,28 C1315,42 1375,16 1440,26 L1440,54 L0,54 Z"
+            fill="#FAF8F9"
+          />
+        </svg>
+      </div>
+    );
+
+    const ButterflyOrnament = ({ className = 'w-10 h-10 text-[#9B8BA4]/40' }) => (
+      <svg
+        viewBox="0 0 64 52"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className={className}
+      >
+        <path
+          d="M32 28C26 15 10 7 6 17C3 25 14 31 28 30C18 33 12 41 18 45C24 48 30 39 32 31"
+          stroke="currentColor"
+          strokeWidth="1.4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M32 28C38 15 54 7 58 17C61 25 50 31 36 30C46 33 52 41 46 45C40 48 34 39 32 31"
+          stroke="currentColor"
+          strokeWidth="1.4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M32 19V38M29 14L32 19L35 14"
+          stroke="#C8A464"
+          strokeWidth="1.3"
+          strokeLinecap="round"
+        />
+      </svg>
+    );
+
+    // ========================================================================
+    // 4. VERIFIED MENU DATA & CUSTOMIZER CONSTANTS (100% EXACT PRICES IN SAR)
+    // ========================================================================
+    const FLAVORS = [
+      { id: 'vanilla', ar: 'فانيلا', en: 'Vanilla' },
+      { id: 'chocolate', ar: 'تشوكلت', en: 'Chocolate' },
+      { id: 'red-velvet', ar: 'رد فيلفت', en: 'Red Velvet' },
+    ];
+
+    const FILLINGS = [
+      { id: 'berry', ar: 'توت', en: 'Berry' },
+      { id: 'strawberry', ar: 'فراولة', en: 'Strawberry' },
+      { id: 'nutella', ar: 'نوتيلا', en: 'Nutella' },
+    ];
+
+    const CUSTOM_SIZES = [
+      {
+        id: 'lunch-box',
+        type: 'lunchbox',
+        ar: 'لنش بوكس كيك',
+        en: 'Lunch Box Cake',
+        servingsAr: 'فردي / لشخصين (ميني)',
+        servingsEn: '1–2 Servings',
+        price: 70,
+        pricePrefixAr: '',
+        pricePrefixEn: '',
+      },
+      {
+        id: '6-inch',
+        type: 'cake',
+        ar: 'كيك مخصص 6 إنش',
+        en: '6 Inches Custom Cake',
+        servingsAr: 'يكفي 6–8 أشخاص',
+        servingsEn: 'Serves 6–8',
+        price: 240,
+        pricePrefixAr: 'ابتداءً من',
+        pricePrefixEn: 'Starting from',
+      },
+      {
+        id: '8-inch',
+        type: 'cake',
+        ar: 'كيك مخصص 8 إنش',
+        en: '8 Inches Custom Cake',
+        servingsAr: 'يكفي 8–10 أشخاص',
+        servingsEn: 'Serves 8–10',
+        price: 320,
+        pricePrefixAr: 'ابتداءً من',
+        pricePrefixEn: 'Starting from',
+      },
+      {
+        id: '10-inch',
+        type: 'cake',
+        ar: 'كيك مخصص 10 إنش',
+        en: '10 Inches Custom Cake',
+        servingsAr: 'يكفي 15–20 شخص',
+        servingsEn: 'Serves 15–20',
+        price: 400,
+        pricePrefixAr: 'ابتداءً من',
+        pricePrefixEn: 'Starting from',
+      },
+      {
+        id: '12-inch',
+        type: 'cake',
+        ar: 'كيك مخصص 12 إنش',
+        en: '12 Inches Custom Cake',
+        servingsAr: 'يكفي 20–25 شخص',
+        servingsEn: 'Serves 20–25',
+        price: 480,
+        pricePrefixAr: 'ابتداءً من',
+        pricePrefixEn: 'Starting from',
+      },
+    ];
+
+    const ADD_ONS = [
+      {
+        id: 'roses',
+        ar: 'الورد (للحبة)',
+        en: 'Fresh Rose (per stem)',
+        price: 7,
+        isCounter: true,
+      },
+      {
+        id: 'printing',
+        ar: 'الطباعة الغذائية',
+        en: 'Edible Printing',
+        price: 6,
+        isCounter: false,
+      },
+      {
+        id: 'drawing',
+        ar: 'الرسم اليدوي',
+        en: 'Hand Painting / Drawing',
+        price: 6,
+        isCounter: false,
+      },
+      {
+        id: 'butterflies',
+        ar: 'الفراشات',
+        en: 'Butterflies',
+        price: 3,
+        isCounter: false,
+      },
+      {
+        id: 'pearls',
+        ar: 'اللؤلؤ',
+        en: 'Edible Pearls',
+        price: 3,
+        isCounter: false,
+      },
+      {
+        id: 'candle',
+        ar: 'الشمعة',
+        en: 'Candle',
+        price: 2,
+        isCounter: false,
+      },
+      {
+        id: 'fruits',
+        ar: 'فواكه طازجة',
+        en: 'Fresh Fruits',
+        price: 0,
+        variableNoteAr: 'السعر يعتمد على الكمية',
+        variableNoteEn: 'Price depends on quantity',
+        isCounter: false,
+      },
+      {
+        id: 'fondant-figure',
+        ar: 'مجسم خاص',
+        en: 'Custom 3D Figure',
+        price: 0,
+        variableNoteAr: 'السعر يعتمد على الحجم والشكل',
+        variableNoteEn: 'Price depends on size & shape',
+        isCounter: false,
+      },
+    ];
+
+    const MENU_ITEMS = [
+      {
+        id: 'date-cake',
+        category: 'cakes-heaters',
+        ar: 'كيكة التمر',
+        en: 'Signature Date Cake',
+        descAr: 'كيكة التمر الغنية بالنكهة الدافئة المحضرة بأجود المكونات',
+        descEn: 'Rich warm spiced date cake crafted with finest ingredients',
+        price: 80,
+        leadDays: 2,
+      },
+      {
+        id: 'saffron-cake',
+        category: 'cakes-heaters',
+        ar: 'كيكة الزعفران',
+        en: 'Royal Saffron Cake',
+        descAr: 'كيكة هشة مشربة بصوص الزعفران الفاخر',
+        descEn: 'Delicate sponge infused with aromatic saffron milk glaze',
+        price: 120,
+        leadDays: 2,
+      },
+      {
+        id: 'saffron-custard-cake',
+        category: 'cakes-heaters',
+        ar: 'كيكة الزعفران بحشوة الكاسترد',
+        en: 'Saffron Cake with Custard Filling',
+        descAr: 'طبقات كيكة الزعفران مع حشوة الكاسترد الكريمية الغنية',
+        descEn: 'Layered saffron sponge filled with velvety homemade custard',
+        price: 150,
+        leadDays: 2,
+      },
+      {
+        id: 'red-velvet-cheese-cake',
+        category: 'cakes-heaters',
+        ar: 'كيكة رد فيلفت بحشوة التشيز',
+        en: 'Red Velvet Cream Cheese Cake',
+        descAr: 'كيكة الرد فيلفت المخملية مع كريمة التشيز الفاخرة',
+        descEn: 'Velvety red velvet sponge layered with signature cream cheese frosting',
+        variants: [
+          { id: 'small', ar: 'صغير', en: 'Small', price: 140 },
+          { id: 'large', ar: 'كبير', en: 'Large', price: 160 },
+        ],
+        leadDays: 2,
+      },
+      {
+        id: 'date-pudding-heater',
+        category: 'cakes-heaters',
+        ar: 'سخان بودينغ التمر',
+        en: 'Warm Date Pudding Heater',
+        descAr: 'سخان ضيافة لبودينغ التمر الدافئ المثالي للتجمعات',
+        descEn: 'Hospitality chafing dish of warm sticky date pudding',
+        price: 170,
+        leadDays: 2,
+      },
+      {
+        id: 'french-toast-heater',
+        category: 'cakes-heaters',
+        ar: 'سخان الفرينش توست',
+        en: 'French Toast Hospitality Heater',
+        descAr: 'سخان فرينش توست فاخر محضر بعناية للضيافة',
+        descEn: 'Artisanal caramelized French toast in a serving heater',
+        variants: [
+          { id: 'medium', ar: 'وسط', en: 'Medium', price: 190 },
+          { id: 'large', ar: 'كبير', en: 'Large', price: 220 },
+        ],
+        leadDays: 2,
+      },
+      {
+        id: 'french-toast-cups',
+        category: 'minis-cups',
+        ar: 'كاسات الفرينش توست (الحبة)',
+        en: 'French Toast Cup (Per Piece)',
+        descAr: 'تقديم فردي أنيق للفرينش توست بالكراميل',
+        descEn: 'Individual serving cup of caramelized French toast',
+        price: 8,
+        leadDays: 2,
+      },
+      {
+        id: 'cheesecake-cups',
+        category: 'minis-cups',
+        ar: 'كاسات التشيز كيك (الحبة)',
+        en: 'Cheesecake Cup (Per Piece)',
+        descAr: 'كاسات تشيز كيك كريمية مثالية لبوفيهات المناسبات',
+        descEn: 'Individual velvety cheesecake dessert cup',
+        price: 7,
+        leadDays: 2,
+      },
+      {
+        id: 'gullash-cheese-cups',
+        category: 'minis-cups',
+        ar: 'كاسات تشيز الجلاش (12 حبة)',
+        en: 'Gullash Cheesecake Cups (12 Pcs)',
+        descAr: '12 حبة من كاسات تشيز الجلاش المقرمش بحشوة التشيز',
+        descEn: '12 pieces of crispy pastry cups layered with rich cheesecake',
+        price: 75,
+        leadDays: 2,
+      },
+      {
+        id: 'mini-orange-cake',
+        category: 'minis-cups',
+        ar: 'ميني كيك برتقال (9 حبات)',
+        en: 'Mini Orange Cakes (9 Pcs)',
+        descAr: '9 قطع ميني كيك بنكهة البرتقال المنعشة',
+        descEn: '9 bite-sized glazed fresh orange cakes',
+        price: 70,
+        leadDays: 2,
+      },
+      {
+        id: 'mini-lemon-cake',
+        category: 'minis-cups',
+        ar: 'ميني كيك ليمون (9 حبات)',
+        en: 'Mini Lemon Cakes (9 Pcs)',
+        descAr: '9 قطع ميني كيك الليمون المنعش بطبقة جليز ناعمة',
+        descEn: '9 bite-sized zesty lemon cakes with delicate glaze',
+        price: 70,
+        leadDays: 2,
+      },
+      {
+        id: 'mini-basbousa',
+        category: 'minis-cups',
+        ar: 'ميني بسبوسة (12 حبة)',
+        en: 'Mini Basbousa (12 Pcs)',
+        descAr: '12 قطعة ميني بسبوسة ذهبية ناعمة',
+        descEn: '12 golden bite-sized traditional semolina basbousa',
+        price: 45,
+        leadDays: 2,
+      },
+      {
+        id: 'mini-gors-ogaily',
+        category: 'minis-cups',
+        ar: 'ميني قرص عقيلي (8 حبات)',
+        en: 'Mini Gors Ogaily (8 Pcs)',
+        descAr: '8 قطع ميني قرص عقيلي بالهيل والزعفران والسمسم',
+        descEn: '8 cardamom & saffron spiced traditional mini cakes',
+        price: 40,
+        leadDays: 2,
+      },
+      {
+        id: 'assorted-choco-box',
+        category: 'boxes-treats',
+        ar: 'بوكس تشوكلت مشكل (4 أنواع)',
+        en: 'Assorted Chocolate Box (4 Varieties)',
+        descAr: 'تشكيلة فاخرة من 4 أنواع شوكولاتة بحشوات مميزة',
+        descEn: 'Curated gift box featuring 4 signature chocolate varieties',
+        price: 120,
+        leadDays: 2,
+      },
+      {
+        id: 'popcorn-chocolate',
+        category: 'boxes-treats',
+        ar: 'تشوكلت البوب كورن (60 حبة)',
+        en: 'Chocolate Popcorn Bites (60 Pcs)',
+        descAr: '60 قطعة مقرمشة من البوب كورن المغطى بالشوكولاتة الفاخرة',
+        descEn: '60 crunchy gourmet chocolate-coated popcorn bites',
+        price: 150,
+        leadDays: 2,
+      },
+      {
+        id: 'rocky-road-box',
+        category: 'boxes-treats',
+        ar: 'بوكس الروكي رود',
+        en: 'Signature Rocky Road Box',
+        descAr: 'قطع الروكي رود الغنية بالشوكولاتة والمارشميلو والبسكويت',
+        descEn: 'Rich Belgian chocolate chunks with marshmallow & biscuit crunch',
+        price: 60,
+        leadDays: 2,
+      },
+      {
+        id: 'lotus-dessert',
+        category: 'boxes-treats',
+        ar: 'حلى اللوتس (25 حبة)',
+        en: 'Lotus Biscoff Bites (25 Pcs)',
+        descAr: '25 قطعة من حلى اللوتس الكريمي المقرمش',
+        descEn: '25 creamy & crunchy Lotus Biscoff dessert squares',
+        price: 75,
+        leadDays: 2,
+      },
+      {
+        id: 'date-balls-box',
+        category: 'boxes-treats',
+        ar: 'بوكس كرات التمر (50 حبة)',
+        en: 'Gourmet Date Truffles Box (50 Pcs)',
+        descAr: '50 حبة من كرات التمر الفاخرة بتغطيات متنوعة للضيافة',
+        descEn: '50 bite-sized gourmet date truffles for hospitality',
+        price: 40,
+        leadDays: 2,
+      },
+      {
+        id: 'date-tart',
+        category: 'boxes-treats',
+        ar: 'تارت التمر (12 حبة)',
+        en: 'Mini Date Tarts (12 Pcs)',
+        descAr: '12 حبة تارت هش بحشوة التمر الغنية',
+        descEn: '12 buttery crisp tart shells filled with spiced date caramel',
+        price: 45,
+        leadDays: 2,
+      },
+      {
+        id: 'profiteroles',
+        category: 'boxes-treats',
+        ar: 'البروفيترول (50 حبة)',
+        en: 'Profiteroles Platter (50 Pcs)',
+        descAr: '50 حبة بروفيترول محشوة بالكريمة ومغطاة بصوص الشوكولاتة',
+        descEn: '50 delicate choux pastry puffs filled with cream & chocolate drizzle',
+        price: 100,
+        leadDays: 2,
+      },
+      {
+        id: 'sugar-cookies',
+        category: 'boxes-treats',
+        ar: 'كوكيز السكر (الحبة)',
+        en: 'Artisan Sugar Cookie (Per Piece)',
+        descAr: 'كوكيز السكر الهش بالزبدة الفاخرة (للحبة)',
+        descEn: 'Buttery soft-baked artisan sugar cookie (per piece)',
+        price: 8,
+        leadDays: 2,
+      },
+      {
+        id: 'icecream-cakepop',
+        category: 'boxes-treats',
+        ar: 'بوب كيك ايسكريم (الحبة)',
+        en: 'Ice-Cream Cone Cake Pop (Per Piece)',
+        descAr: 'بوب كيك بتصميم آيسكريم أنيق ومذاق غني (للحبة)',
+        descEn: 'Sculpted ice-cream style cake pop (per piece)',
+        price: 12,
+        leadDays: 2,
+      },
+      {
+        id: 'hot-chocolate-bombs',
+        category: 'boxes-treats',
+        ar: 'كرات الهوت تشوكلت (الحبة)',
+        en: 'Hot Chocolate Bombs (Per Piece)',
+        descAr: 'كرات الشوكولاتة الفاخرة المحشوة بالمارشميلو والكاكاو (للحبة)',
+        descEn: 'Belgian chocolate spheres filled with cocoa & mini marshmallows',
+        variants: [
+          { id: 'small', ar: 'صغير', en: 'Small', price: 5 },
+          { id: 'large', ar: 'كبير', en: 'Large', price: 7 },
+        ],
+        leadDays: 2,
+      },
+      {
+        id: 'berry-mousse',
+        category: 'boxes-treats',
+        ar: 'موس التوت',
+        en: 'Velvet Berry Mousse',
+        descAr: 'قالب موس التوت الفاخر بطبقات ناعمة ومنعشة',
+        descEn: 'Silky layered wild berry mousse entremets',
+        price: 160,
+        leadDays: 2,
+      },
+      {
+        id: 'mango-mousse',
+        category: 'boxes-treats',
+        ar: 'موس المانجو',
+        en: 'Alphonso Mango Mousse',
+        descAr: 'قالب موس المانجو الاستوائي الغني بالنكهة الطبيعية',
+        descEn: 'Lush tropical mango mousse with delicate sponge base',
+        price: 160,
+        leadDays: 2,
+      },
+    ];
+
+    // ========================================================================
+    // 5. MAIN APPLICATION COMPONENT
+    // ========================================================================
+    function App() {
+      const [lang, setLang] = useState('ar');
+      const isAr = lang === 'ar';
+
+      // Customizer State (Section A)
+      const [selectedSizeId, setSelectedSizeId] = useState('lunch-box');
+      const [selectedFlavorId, setSelectedFlavorId] = useState('vanilla');
+      const [selectedFillingId, setSelectedFillingId] = useState('berry');
+      const [roseCount, setRoseCount] = useState(0);
+      const [selectedAddonIds, setSelectedAddonIds] = useState([]);
+      const [cakeInscription, setCakeInscription] = useState('');
+      const [designNotes, setDesignNotes] = useState('');
+      const [customizerFeedback, setCustomizerFeedback] = useState(false);
+
+      // Menu Explorer State (Sections B & C)
+      const [activeCategory, setActiveCategory] = useState('all');
+      const [searchQuery, setSearchQuery] = useState('');
+      const [selectedVariants, setSelectedVariants] = useState({
+        'red-velvet-cheese-cake': 'small',
+        'french-toast-heater': 'medium',
+        'hot-chocolate-bombs': 'small',
+      });
+      const [addedItemToast, setAddedItemToast] = useState(null);
+
+      // Cart & Slide-Over WhatsApp Drawer State
+      const [cart, setCart] = useState([]);
+      const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+      const [customerName, setCustomerName] = useState('');
+      const [deliveryDate, setDeliveryDate] = useState('');
+      const [deliveryDistrict, setDeliveryDistrict] = useState('');
+      const [generalNotes, setGeneralNotes] = useState('');
+      const [copiedOrderText, setCopiedOrderText] = useState(false);
+
+      const currentSizeObj = useMemo(
+        () => CUSTOM_SIZES.find((s) => s.id === selectedSizeId) || CUSTOM_SIZES[0],
+        [selectedSizeId]
+      );
+
+      const customizerTotal = useMemo(() => {
+        let total = currentSizeObj.price;
+        total += roseCount * 7;
+        selectedAddonIds.forEach((id) => {
+          const addon = ADD_ONS.find((a) => a.id === id);
+          if (addon && addon.price > 0) {
+            total += addon.price;
+          }
+        });
+        return total;
+      }, [currentSizeObj, roseCount, selectedAddonIds]);
+
+      const hasVariableAddon = useMemo(() => {
+        return (
+          selectedAddonIds.includes('fruits') ||
+          selectedAddonIds.includes('fondant-figure') ||
+          (currentSizeObj.type === 'cake' && designNotes.trim().length > 0)
+        );
+      }, [selectedAddonIds, currentSizeObj, designNotes]);
+
+      const toggleAddon = (id) => {
+        setSelectedAddonIds((prev) =>
+          prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+        );
+      };
+
+      const handleAddCustomCakeToCart = () => {
+        const flavorObj = FLAVORS.find((f) => f.id === selectedFlavorId);
+        const fillingObj = FILLINGS.find((f) => f.id === selectedFillingId);
+
+        const activeAddonsList = [];
+        if (roseCount > 0) {
+          activeAddonsList.push({
+            ar: `ورد (${roseCount} حبة × 7 ريال)`,
+            en: `Fresh Roses (${roseCount} × 7 SAR)`,
+          });
+        }
+        selectedAddonIds.forEach((id) => {
+          const a = ADD_ONS.find((item) => item.id === id);
+          if (a) {
+            activeAddonsList.push({
+              ar: a.price > 0 ? `${a.ar} (+${a.price} ريال)` : `${a.ar} (${a.variableNoteAr})`,
+              en: a.price > 0 ? `${a.en} (+${a.price} SAR)` : `${a.en} (${a.variableNoteEn})`,
+            });
+          }
+        });
+
+        const newItem = {
+          uid: `custom-${Date.now()}`,
+          isCustom: true,
+          leadDays: 3,
+          titleAr: currentSizeObj.ar,
+          titleEn: currentSizeObj.en,
+          unitPrice: customizerTotal,
+          quantity: 1,
+          hasVariablePrice: hasVariableAddon || currentSizeObj.type === 'cake',
+          detailsAr: [
+            `النكهة: ${flavorObj.ar}`,
+            `الحشوة: ${fillingObj.ar} + طبقة حشوة تشيز`,
+            ...activeAddonsList.map((x) => x.ar),
+            cakeInscription.trim() ? `العبارة على الكيك: "${cakeInscription.trim()}"` : null,
+            designNotes.trim() ? `تفاصيل التصميم: ${designNotes.trim()}` : null,
+          ].filter(Boolean),
+          detailsEn: [
+            `Flavor: ${flavorObj.en}`,
+            `Filling: ${fillingObj.en} + Cream Cheese Layer`,
+            ...activeAddonsList.map((x) => x.en),
+            cakeInscription.trim() ? `Inscription: "${cakeInscription.trim()}"` : null,
+            designNotes.trim() ? `Design Notes: ${designNotes.trim()}` : null,
+          ].filter(Boolean),
+        };
+
+        setCart((prev) => [...prev, newItem]);
+        setCustomizerFeedback(true);
+        setTimeout(() => setCustomizerFeedback(false), 2200);
+      };
+
+      const handleAddMenuItem = (item) => {
+        let unitPrice = item.price;
+        let variantAr = '';
+        let variantEn = '';
+
+        if (item.variants) {
+          const selectedVarId = selectedVariants[item.id] || item.variants[0].id;
+          const vObj = item.variants.find((v) => v.id === selectedVarId) || item.variants[0];
+          unitPrice = vObj.price;
+          variantAr = vObj.ar;
+          variantEn = vObj.en;
+        }
+
+        const matchKey = `${item.id}-${variantAr || 'std'}`;
+
+        setCart((prev) => {
+          const existingIndex = prev.findIndex((c) => c.matchKey === matchKey);
+          if (existingIndex > -1) {
+            const updated = [...prev];
+            updated[existingIndex].quantity += 1;
+            return updated;
+          }
+          return [
+            ...prev,
+            {
+              uid: `${matchKey}-${Date.now()}`,
+              matchKey,
+              isCustom: false,
+              leadDays: item.leadDays,
+              titleAr: variantAr ? `${item.ar} (${variantAr})` : item.ar,
+              titleEn: variantEn ? `${item.en} (${variantEn})` : item.en,
+              unitPrice,
+              quantity: 1,
+              hasVariablePrice: false,
+              detailsAr: [],
+              detailsEn: [],
+            },
+          ];
+        });
+
+        setAddedItemToast(isAr ? item.ar : item.en);
+        setTimeout(() => setAddedItemToast(null), 1800);
+      };
+
+      const updateCartQuantity = (uid, delta) => {
+        setCart((prev) =>
+          prev
+            .map((item) =>
+              item.uid === uid ? { ...item, quantity: item.quantity + delta } : item
+            )
+            .filter((item) => item.quantity > 0)
+        );
+      };
+
+      const removeCartItem = (uid) => {
+        setCart((prev) => prev.filter((item) => item.uid !== uid));
+      };
+
+      const cartSummary = useMemo(() => {
+        const totalCount = cart.reduce((acc, item) => acc + item.quantity, 0);
+        const totalAmount = cart.reduce((acc, item) => acc + item.unitPrice * item.quantity, 0);
+        const maxLeadDays = cart.reduce((max, item) => Math.max(max, item.leadDays), 0);
+        const anyVariable = cart.some((item) => item.hasVariablePrice);
+        return { totalCount, totalAmount, maxLeadDays, anyVariable };
+      }, [cart]);
+
+      const filteredMenu = useMemo(() => {
+        return MENU_ITEMS.filter((item) => {
+          const matchesCat = activeCategory === 'all' || item.category === activeCategory;
+          const q = searchQuery.trim().toLowerCase();
+          const matchesSearch =
+            !q ||
+            item.ar.toLowerCase().includes(q) ||
+            item.en.toLowerCase().includes(q) ||
+            item.descAr.toLowerCase().includes(q);
+          return matchesCat && matchesSearch;
+        });
+      }, [activeCategory, searchQuery]);
+
+      const generateWhatsAppMessage = () => {
+        const lines = [
+          `السلام عليكم ميم كيكس (MEEM CAKES) 🤍`,
+          `أرغب بتأكيد الطلب التالي في الرياض:`,
+          `────────────────────`,
+        ];
+
+        cart.forEach((item, idx) => {
+          lines.push(
+            `${idx + 1}. *${item.titleAr}* × ${item.quantity} — (${
+              item.unitPrice * item.quantity
+            } ريال)`
+          );
+          if (item.detailsAr && item.detailsAr.length > 0) {
+            item.detailsAr.forEach((d) => lines.push(`   • ${d}`));
+          }
+        });
+
+        lines.push(`────────────────────`);
+        lines.push(
+          `💰 *الإجمالي التقديري:* ${cartSummary.totalAmount} ريال${
+            cartSummary.anyVariable ? ' (قابل للتعديل حسب تفاصيل التصميم/الإضافات)' : ''
+          }`
+        );
+
+        if (customerName.trim()) {
+          lines.push(`👤 *الاسم:* ${customerName.trim()}`);
+        }
+        if (deliveryDate) {
+          lines.push(`📅 *تاريخ المناسبة المطلوب:* ${deliveryDate}`);
+        }
+        if (deliveryDistrict.trim()) {
+          lines.push(`📍 *الحي في الرياض:* ${deliveryDistrict.trim()}`);
+        }
+        if (generalNotes.trim()) {
+          lines.push(`📝 *ملاحظات إضافية:* ${generalNotes.trim()}`);
+        }
+
+        lines.push(`────────────────────`);
+        lines.push(
+          `✅ أقر بالعلم بسياسة الحجز المسبق (${
+            cartSummary.maxLeadDays === 3 ? 'قبل ٣ أيام على الأقل' : 'قبل يومين على الأقل'
+          }) وبأن الطلب يُعتمد بعد التحويل البنكي.`
+        );
+
+        return lines.join('\n');
+      };
+
+      const handleSendWhatsAppOrder = () => {
+        if (cart.length === 0) return;
+        const text = encodeURIComponent(generateWhatsAppMessage());
+        window.open(`https://wa.me/966544443644?text=${text}`, '_blank', 'noopener,noreferrer');
+      };
+
+      const handleCopyOrder = () => {
+        if (cart.length === 0) return;
+        navigator.clipboard?.writeText(generateWhatsAppMessage());
+        setCopiedOrderText(true);
+        setTimeout(() => setCopiedOrderText(false), 2200);
+      };
+
+      const minBookingDate = useMemo(() => {
+        const days = cartSummary.maxLeadDays || 2;
+        const dt = new Date();
+        dt.setDate(dt.getDate() + days);
+        return dt.toISOString().split('T')[0];
+      }, [cartSummary.maxLeadDays]);
+
+      return (
+        <div
+          dir={isAr ? 'rtl' : 'ltr'}
+          className="min-h-screen bg-[#FAF8F9] text-[#2E2433] selection:bg-[#9B8BA4] selection:text-white"
+        >
+          {/* ================================================================
+              1. SIGNATURE LAVENDER CREST HEADER (#9B8BA4) + SCALLOPED EDGE
+          ================================================================ */}
+          <header className="relative bg-[#9B8BA4] text-white z-30">
+            <div className="bg-[#82718C]/80 border-b border-white/15 py-2 px-4 text-center text-xs sm:text-[13px] tracking-wide">
+              <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-white/95">
+                <span className="inline-flex items-center gap-1.5">
+                  <Icon name="pin" className="w-3.5 h-3.5 text-[#F5E6C8]" />
+                  {isAr ? 'الرياض — توصيل لجميع الأحياء' : 'Riyadh — Citywide Delivery'}
+                </span>
+                <span className="hidden sm:inline text-white/40">|</span>
+                <span className="inline-flex items-center gap-1.5">
+                  <Icon name="clock" className="w-3.5 h-3.5 text-[#F5E6C8]" />
+                  {isAr
+                    ? 'حجز مسبق: ٣ أيام للكيك الخاص واللنش بوكس • يومين لبقية المنيو'
+                    : 'Advance Booking: 3 Days Custom & Lunch Box • 2 Days Menu'}
+                </span>
+              </div>
+            </div>
+
+            <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-4 flex items-center justify-between gap-4">
+              <a href="#top" className="focus:outline-none">
+                <MeemCakesCrest light={true} size="md" />
+              </a>
+
+              <nav className="hidden md:flex items-center gap-7 text-sm font-medium">
+                <a
+                  href="#custom-studio"
+                  className="text-white/90 hover:text-white transition-colors py-1 border-b border-transparent hover:border-[#C8A464]"
+                >
+                  {isAr ? 'صمّم كيكتك واللنش بوكس' : 'Custom Cake Studio'}
+                </a>
+                <a
+                  href="#full-menu"
+                  className="text-white/90 hover:text-white transition-colors py-1 border-b border-transparent hover:border-[#C8A464]"
+                >
+                  {isAr ? 'المنيو الكامل' : 'Full Patisserie Menu'}
+                </a>
+                <a
+                  href="#policies"
+                  className="text-white/90 hover:text-white transition-colors py-1 border-b border-transparent hover:border-[#C8A464]"
+                >
+                  {isAr ? 'سياسة الحجز والدفع' : 'Booking Policies'}
+                </a>
+              </nav>
+
+              <div className="flex items-center gap-2.5 sm:gap-3">
+                <button
+                  onClick={() => setLang(isAr ? 'en' : 'ar')}
+                  aria-label="Toggle Language"
+                  className="px-3 py-2 rounded-full border border-white/30 bg-white/10 hover:bg-white/20 text-xs font-grotesk font-medium tracking-wider transition-all flex items-center gap-1.5"
+                >
+                  <Icon name="globe" className="w-3.5 h-3.5 text-[#F5E6C8]" />
+                  <span>{isAr ? 'EN' : 'عربي'}</span>
+                </button>
+
+                <button
+                  onClick={() => setIsDrawerOpen(true)}
+                  className="relative inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-[#5A4663] hover:bg-[#493752] text-white text-xs sm:text-sm font-medium shadow-md shadow-[#2E2433]/20 border border-[#C8A464]/50 transition-all active:scale-95"
+                >
+                  <Icon name="bag" className="w-4 h-4 text-[#F5E6C8]" />
+                  <span>{isAr ? 'سلة الطلب' : 'Order Bag'}</span>
+                  {cartSummary.totalCount > 0 && (
+                    <span className="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-full bg-[#C8A464] text-[#2E2433] font-grotesk font-bold text-xs">
+                      {cartSummary.totalCount}
+                    </span>
+                  )}
+                </button>
+              </div>
+            </div>
+
+            <div className="flex md:hidden items-center justify-center gap-5 px-4 pb-2 text-xs font-medium text-white/90">
+              <a href="#custom-studio" className="hover:text-white underline decoration-[#C8A464]/70 underline-offset-4">
+                {isAr ? 'صمّم كيكتك' : 'Custom Studio'}
+              </a>
+              <a href="#full-menu" className="hover:text-white underline decoration-[#C8A464]/70 underline-offset-4">
+                {isAr ? 'المنيو الكامل' : 'Menu'}
+              </a>
+              <a href="#policies" className="hover:text-white underline decoration-[#C8A464]/70 underline-offset-4">
+                {isAr ? 'سياسة الطلب' : 'Policies'}
+              </a>
+            </div>
+
+            <ScallopedLavenderDivider />
+          </header>
+
+          {/* ================================================================
+              2. EDITORIAL ATELIER HERO (#FAF8F9 SOFT MILKY PEARL CANVAS)
+          ================================================================ */}
+          <section id="top" className="relative pt-8 pb-14 sm:pt-12 sm:pb-20 overflow-hidden">
+            <ButterflyOrnament className="w-14 h-14 text-[#9B8BA4]/30 absolute top-6 left-[8%] animate-float-gentle pointer-events-none" />
+            <ButterflyOrnament className="w-11 h-11 text-[#C8A464]/45 absolute bottom-10 right-[7%] animate-float-gentle pointer-events-none" />
+
+            <div className="max-w-5xl mx-auto px-4 sm:px-6 text-center relative z-10">
+              <RevealSection>
+                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#F2EEF4] border border-[#C8A464]/40 text-[#5A4663] text-xs sm:text-sm font-medium mb-6">
+                  <Icon name="sparkles" className="w-3.5 h-3.5 text-[#C8A464]" />
+                  <span>
+                    {isAr
+                      ? 'دار الكيك الفاخر والضيافة في الرياض • الجودة قبل أي شيء'
+                      : 'Bespoke Haute-Couture Cake Atelier in Riyadh • Quality Before Anything Else'}
+                  </span>
+                </div>
+
+                <h1 className="font-arabic-serif text-3xl sm:text-5xl md:text-[54px] font-bold text-[#2E2433] leading-[1.25] tracking-tight max-w-3xl mx-auto">
+                  {isAr ? (
+                    <>
+                      نُصمم لحظاتكم السعيدة{' '}
+                      <span className="text-[#9B8BA4] italic">بلمسة فنية</span> تُحاكي ذائقتكم
+                    </>
+                  ) : (
+                    <span className="font-english-serif">
+                      Crafting Bespoke Celebrations with{' '}
+                      <span className="text-[#9B8BA4] italic">Artisanal Grace</span>
+                    </span>
+                  )}
+                </h1>
+
+                <p className="mt-5 text-sm sm:text-base md:text-lg text-[#2E2433]/75 max-w-2xl mx-auto leading-relaxed">
+                  {isAr
+                    ? 'من كيكات المناسبات المصممة حسب الطلب واللنش بوكس كيك، إلى سخانات الضيافة الفاخرة والميني كيك — تُحضّر طازجة في الرياض بشغف وإتقان.'
+                    : 'From bespoke celebration cakes and personalized lunch-box cakes to warm hospitality heaters and delicate minis — freshly crafted in Riyadh.'}
+                </p>
+
+                <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5 sm:gap-4">
+                  <a
+                    href="#custom-studio"
+                    className="px-7 py-3.5 rounded-full bg-[#5A4663] hover:bg-[#46354E] text-white text-sm sm:text-base font-medium shadow-lg shadow-[#5A4663]/20 border border-[#C8A464]/40 transition-all hover:-translate-y-0.5 inline-flex items-center gap-2"
+                  >
+                    <Icon name="cake" className="w-4 h-4 text-[#F5E6C8]" />
+                    <span>{isAr ? 'ابدأ تصميم كيكتك الآن' : 'Design Your Custom Cake'}</span>
+                  </a>
+                  <a
+                    href="#full-menu"
+                    className="px-7 py-3.5 rounded-full bg-[#F2EEF4] hover:bg-[#E7E0EC] text-[#2E2433] text-sm sm:text-base font-medium border border-[#C8A464]/50 transition-all hover:-translate-y-0.5"
+                  >
+                    {isAr ? 'استعرض المنيو والأسعار' : 'Explore Complete Menu'}
+                  </a>
+                </div>
+
+                <div className="mt-10 pt-8 border-t border-[#C8A464]/25 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto text-xs sm:text-sm">
+                  <div className="flex items-center justify-center gap-2 text-[#2E2433]/85 bg-[#F2EEF4]/70 py-2.5 px-4 rounded-2xl border border-[#C8A464]/25">
+                    <Icon name="calendar" className="w-4 h-4 text-[#9B8BA4] shrink-0" />
+                    <span>
+                      {isAr
+                        ? 'كيك خاص ولنش بوكس: قبل ٣ أيام'
+                        : 'Custom & Lunch Box: 3 Days Notice'}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-center gap-2 text-[#2E2433]/85 bg-[#F2EEF4]/70 py-2.5 px-4 rounded-2xl border border-[#C8A464]/25">
+                    <Icon name="clock" className="w-4 h-4 text-[#9B8BA4] shrink-0" />
+                    <span>
+                      {isAr ? 'بقية أصناف المنيو: قبل يومين' : 'Menu Items: 2 Days Notice'}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-center gap-2 text-[#2E2433]/85 bg-[#F2EEF4]/70 py-2.5 px-4 rounded-2xl border border-[#C8A464]/25">
+                    <Icon name="shield" className="w-4 h-4 text-[#C8A464] shrink-0" />
+                    <span>
+                      {isAr
+                        ? 'اعتماد الطلب بالتحويل البنكي'
+                        : 'Confirmed via Bank Transfer'}
+                    </span>
+                  </div>
+                </div>
+              </RevealSection>
+            </div>
+          </section>
+
+          {/* ================================================================
+              3. SECTION A: INTERACTIVE CUSTOM CAKE & LUNCH-BOX STUDIO
+          ================================================================ */}
+          <section id="custom-studio" className="py-12 sm:py-16 px-4 sm:px-6">
+            <div className="max-w-6xl mx-auto">
+              <RevealSection>
+                <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 border-b border-[#C8A464]/30 pb-5">
+                  <div>
+                    <span className="text-xs font-grotesk uppercase tracking-[0.22em] text-[#9B8BA4] font-semibold block mb-1.5">
+                      {isAr ? 'القسم الأول • التخصيص الكامل' : 'SECTION A • BESPOKE STUDIO'}
+                    </span>
+                    <h2 className="font-arabic-serif text-2xl sm:text-4xl font-bold text-[#2E2433]">
+                      {isAr
+                        ? 'مصمم الكيك الخاص ولنش بوكس كيك'
+                        : 'Custom Celebration Cake & Lunch-Box Studio'}
+                    </h2>
+                  </div>
+                  <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#9B8BA4]/15 border border-[#9B8BA4]/30 text-[#5A4663] text-xs sm:text-sm font-medium">
+                    <Icon name="calendar" className="w-4 h-4 text-[#9B8BA4]" />
+                    <span>
+                      {isAr
+                        ? 'مدة الحجز المسبق: الطلب قبل ٣ أيام على الأقل'
+                        : 'Advance Booking Required: At least 3 days prior'}
+                    </span>
+                  </div>
+                </div>
+              </RevealSection>
+
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+                <div className="lg:col-span-7 space-y-6">
+                  {/* STEP 1: Size / Format Selection */}
+                  <RevealSection>
+                    <div className="bg-[#F2EEF4] rounded-3xl p-5 sm:p-7 border border-[#C8A464]/35 shadow-sm">
+                      <div className="flex items-center justify-between mb-4">
+                        <h3 className="font-bold text-base sm:text-lg text-[#2E2433] flex items-center gap-2">
+                          <span className="w-6 h-6 rounded-full bg-[#9B8BA4] text-white text-xs font-grotesk flex items-center justify-center">
+                            1
+                          </span>
+                          <span>
+                            {isAr ? 'اختيار المقاس أو اللنش بوكس' : 'Select Cake Size or Lunch Box'}
+                          </span>
+                        </h3>
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        {CUSTOM_SIZES.map((size) => {
+                          const active = selectedSizeId === size.id;
+                          return (
+                            <button
+                              key={size.id}
+                              type="button"
+                              onClick={() => setSelectedSizeId(size.id)}
+                              className={`text-start p-4 rounded-2xl border transition-all flex flex-col justify-between ${
+                                active
+                                  ? 'bg-[#FAF8F9] border-[#C8A464] ring-2 ring-[#C8A464]/30 shadow-sm'
+                                  : 'bg-[#FAF8F9]/60 border-[#9B8BA4]/25 hover:border-[#9B8BA4]'
+                              }`}
+                            >
+                              <div className="flex items-start justify-between gap-2">
+                                <div>
+                                  <div className="font-bold text-sm sm:text-base text-[#2E2433]">
+                                    {isAr ? size.ar : size.en}
+                                  </div>
+                                  <div className="text-xs text-[#2E2433]/65 mt-0.5">
+                                    {isAr ? size.servingsAr : size.servingsEn}
+                                  </div>
+                                </div>
+                                <span
+                                  className={`w-5 h-5 rounded-full border flex items-center justify-center shrink-0 mt-0.5 ${
+                                    active
+                                      ? 'bg-[#C8A464] border-[#C8A464] text-white'
+                                      : 'border-[#9B8BA4]/40'
+                                  }`}
+                                >
+                                  {active && <Icon name="check" className="w-3 h-3" />}
+                                </span>
+                              </div>
+
+                              <div className="mt-3 pt-2.5 border-t border-[#9B8BA4]/15 flex items-baseline justify-between">
+                                <span className="text-[11px] text-[#5A4663]">
+                                  {isAr ? size.pricePrefixAr : size.pricePrefixEn}
+                                </span>
+                                <span className="font-grotesk font-bold text-base text-[#5A4663]">
+                                  {size.price} {isAr ? 'ريال' : 'SAR'}
+                                </span>
+                              </div>
+                            </button>
+                          );
+                        })}
+                      </div>
+
+                      {currentSizeObj.type === 'cake' && (
+                        <div className="mt-4 p-3 rounded-xl bg-[#FAF8F9] border border-[#C8A464]/35 text-xs text-[#5A4663] flex items-start gap-2">
+                          <Icon name="info" className="w-4 h-4 text-[#C8A464] shrink-0 mt-0.5" />
+                          <span>
+                            {isAr
+                              ? 'ملاحظة: الأسعار أعلاه هي الأسعار الأساسية للكيك المخصص، ويزداد السعر بزيادة تفاصيل التصميم من رسومات أو مجسمات أو ورود.'
+                              : 'Note: Listed prices are base starting rates; final price increases with intricate design details such as hand-painting, 3D figures, or florals.'}
+                          </span>
+                        </div>
+                      )}
+                    </div>
+                  </RevealSection>
+
+                  {/* STEP 2: Flavor & Filling Selection */}
+                  <RevealSection delay={60}>
+                    <div className="bg-[#F2EEF4] rounded-3xl p-5 sm:p-7 border border-[#C8A464]/35 shadow-sm">
+                      <h3 className="font-bold text-base sm:text-lg text-[#2E2433] flex items-center gap-2 mb-4">
+                        <span className="w-6 h-6 rounded-full bg-[#9B8BA4] text-white text-xs font-grotesk flex items-center justify-center">
+                          2
+                        </span>
+                        <span>{isAr ? 'اختيار النكهة والحشوة' : 'Choose Sponge Flavor & Filling'}</span>
+                      </h3>
+
+                      <div className="mb-5">
+                        <label className="block text-xs font-semibold text-[#5A4663] mb-2">
+                          {isAr ? 'نكهة الكيك:' : 'Cake Flavor:'}
+                        </label>
+                        <div className="grid grid-cols-3 gap-2.5">
+                          {FLAVORS.map((flavor) => {
+                            const active = selectedFlavorId === flavor.id;
+                            return (
+                              <button
+                                key={flavor.id}
+                                type="button"
+                                onClick={() => setSelectedFlavorId(flavor.id)}
+                                className={`py-3 px-3 rounded-xl text-xs sm:text-sm font-semibold border transition-all ${
+                                  active
+                                    ? 'bg-[#C8A464] text-white border-[#C8A464] shadow-sm'
+                                    : 'bg-[#FAF8F9] text-[#2E2433] border-[#9B8BA4]/25 hover:border-[#C8A464]'
+                                }`}
+                              >
+                                {isAr ? flavor.ar : flavor.en}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+
+                      <div>
+                        <label className="block text-xs font-semibold text-[#5A4663] mb-2">
+                          {isAr ? 'الحشوة الداخلية:' : 'Inner Filling:'}
+                        </label>
+                        <div className="grid grid-cols-3 gap-2.5">
+                          {FILLINGS.map((filling) => {
+                            const active = selectedFillingId === filling.id;
+                            return (
+                              <button
+                                key={filling.id}
+                                type="button"
+                                onClick={() => setSelectedFillingId(filling.id)}
+                                className={`py-3 px-3 rounded-xl text-xs sm:text-sm font-semibold border transition-all ${
+                                  active
+                                    ? 'bg-[#C8A464] text-white border-[#C8A464] shadow-sm'
+                                    : 'bg-[#FAF8F9] text-[#2E2433] border-[#9B8BA4]/25 hover:border-[#C8A464]'
+                                }`}
+                              >
+                                {isAr ? filling.ar : filling.en}
+                              </button>
+                            );
+                          })}
+                        </div>
+
+                        <div className="mt-3.5 px-3.5 py-2.5 rounded-xl bg-[#9B8BA4]/15 border border-[#9B8BA4]/30 text-xs text-[#2E2433] flex items-center gap-2">
+                          <Icon name="sparkles" className="w-4 h-4 text-[#9B8BA4] shrink-0" />
+                          <span>
+                            {isAr
+                              ? 'ميزة أساسية: يتم إضافة طبقة من حشوة التشيز الغنية مع أي حشوة من اختيارك.'
+                              : 'Complimentary Signature Touch: A layer of rich cream cheese filling is added with every filling choice.'}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </RevealSection>
+
+                  {/* STEP 3: Optional Add-ons & Inscription */}
+                  <RevealSection delay={120}>
+                    <div className="bg-[#F2EEF4] rounded-3xl p-5 sm:p-7 border border-[#C8A464]/35 shadow-sm">
+                      <h3 className="font-bold text-base sm:text-lg text-[#2E2433] flex items-center gap-2 mb-4">
+                        <span className="w-6 h-6 rounded-full bg-[#9B8BA4] text-white text-xs font-grotesk flex items-center justify-center">
+                          3
+                        </span>
+                        <span>
+                          {isAr
+                            ? 'الإضافات الاختيارية وتفاصيل الكتابة'
+                            : 'Optional Embellishments & Inscription'}
+                        </span>
+                      </h3>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        {ADD_ONS.map((addon) => {
+                          if (addon.isCounter) {
+                            return (
+                              <div
+                                key={addon.id}
+                                className={`p-3.5 rounded-2xl border transition-all flex items-center justify-between gap-2 ${
+                                  roseCount > 0
+                                    ? 'bg-[#FAF8F9] border-[#C8A464]'
+                                    : 'bg-[#FAF8F9]/70 border-[#9B8BA4]/25'
+                                }`}
+                              >
+                                <div>
+                                  <div className="text-xs sm:text-sm font-semibold text-[#2E2433]">
+                                    {isAr ? addon.ar : addon.en}
+                                  </div>
+                                  <div className="text-xs font-grotesk text-[#9B8BA4] font-semibold">
+                                    +7 {isAr ? 'ريال / حبة' : 'SAR / stem'}
+                                  </div>
+                                </div>
+
+                                <div className="flex items-center gap-2">
+                                  <button
+                                    type="button"
+                                    onClick={() => setRoseCount(Math.max(0, roseCount - 1))}
+                                    aria-label="Decrease roses"
+                                    className="w-7 h-7 rounded-full bg-[#F2EEF4] hover:bg-[#E4DCE9] flex items-center justify-center text-[#2E2433] border border-[#9B8BA4]/30"
+                                  >
+                                    <Icon name="minus" className="w-3.5 h-3.5" />
+                                  </button>
+                                  <span className="font-grotesk font-bold text-sm w-5 text-center">
+                                    {roseCount}
+                                  </span>
+                                  <button
+                                    type="button"
+                                    onClick={() => setRoseCount(roseCount + 1)}
+                                    aria-label="Increase roses"
+                                    className="w-7 h-7 rounded-full bg-[#C8A464] text-white flex items-center justify-center"
+                                  >
+                                    <Icon name="plus" className="w-3.5 h-3.5" />
+                                  </button>
+                                </div>
+                              </div>
+                            );
+                          }
+
+                          const checked = selectedAddonIds.includes(addon.id);
+                          return (
+                            <button
+                              key={addon.id}
+                              type="button"
+                              onClick={() => toggleAddon(addon.id)}
+                              className={`p-3.5 rounded-2xl border text-start transition-all flex items-center justify-between gap-2 ${
+                                checked
+                                  ? 'bg-[#FAF8F9] border-[#C8A464] ring-1 ring-[#C8A464]/30'
+                                  : 'bg-[#FAF8F9]/70 border-[#9B8BA4]/25 hover:border-[#9B8BA4]'
+                              }`}
+                            >
+                              <div>
+                                <div className="text-xs sm:text-sm font-semibold text-[#2E2433]">
+                                  {isAr ? addon.ar : addon.en}
+                                </div>
+                                <div className="text-[11px] font-grotesk text-[#9B8BA4] font-semibold mt-0.5">
+                                  {addon.price > 0
+                                    ? `+${addon.price} ${isAr ? 'ريال' : 'SAR'}`
+                                    : isAr
+                                    ? addon.variableNoteAr
+                                    : addon.variableNoteEn}
+                                </div>
+                              </div>
+
+                              <span
+                                className={`w-5 h-5 rounded-md border flex items-center justify-center shrink-0 ${
+                                  checked
+                                    ? 'bg-[#C8A464] border-[#C8A464] text-white'
+                                    : 'border-[#9B8BA4]/40'
+                                }`}
+                              >
+                                {checked && <Icon name="check" className="w-3.5 h-3.5" />}
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
+
+                      <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <div>
+                          <label className="block text-xs font-semibold text-[#5A4663] mb-1.5">
+                            {isAr
+                              ? 'العبارة المطلوب كتابتها على الكيك (اختياري):'
+                              : 'Cake Message / Inscription (Optional):'}
+                          </label>
+                          <input
+                            type="text"
+                            value={cakeInscription}
+                            onChange={(e) => setCakeInscription(e.target.value)}
+                            placeholder={
+                              isAr ? 'مثال: Happy Birthday / ألف مبروك' : 'e.g., Happy Birthday'
+                            }
+                            className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F9] border border-[#9B8BA4]/30 focus:border-[#C8A464] focus:outline-none text-sm"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-xs font-semibold text-[#5A4663] mb-1.5">
+                            {isAr
+                              ? 'وصف الألوان أو التصميم المطلوب (اختياري):'
+                              : 'Color Palette / Design Inspiration (Optional):'}
+                          </label>
+                          <input
+                            type="text"
+                            value={designNotes}
+                            onChange={(e) => setDesignNotes(e.target.value)}
+                            placeholder={
+                              isAr
+                                ? 'مثال: أبيض لؤلؤي مع فراشات ذهبية'
+                                : 'e.g., Pearl white with gold butterflies'
+                            }
+                            className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F9] border border-[#9B8BA4]/30 focus:border-[#C8A464] focus:outline-none text-sm"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </RevealSection>
+                </div>
+
+                {/* RIGHT / STICKY SUMMARY CARD COLUMN */}
+                <div className="lg:col-span-5 lg:sticky lg:top-6">
+                  <RevealSection delay={100}>
+                    <div className="rounded-3xl overflow-hidden border border-[#C8A464]/50 bg-[#FAF8F9] shadow-xl shadow-[#9B8BA4]/10">
+                      <div className="bg-[#9B8BA4] text-white p-5 sm:p-6 relative">
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <span className="text-[11px] uppercase tracking-widest text-[#F5E6C8] font-grotesk block">
+                              {isAr ? 'ملخص تصميمك الخاص' : 'YOUR BESPOKE CREATION'}
+                            </span>
+                            <h3 className="font-arabic-serif text-xl sm:text-2xl font-bold mt-0.5">
+                              {isAr ? currentSizeObj.ar : currentSizeObj.en}
+                            </h3>
+                          </div>
+                          <ButterflyOrnament className="w-11 h-11 text-white/80" />
+                        </div>
+                        <p className="text-xs text-white/90 mt-1">
+                          {isAr ? currentSizeObj.servingsAr : currentSizeObj.servingsEn}
+                        </p>
+                      </div>
+
+                      <div className="p-5 sm:p-6 space-y-4">
+                        <div className="space-y-2.5 text-sm">
+                          <div className="flex justify-between py-1.5 border-b border-[#9B8BA4]/15">
+                            <span className="text-[#2E2433]/70">
+                              {isAr ? 'السعر الأساسي:' : 'Base Price:'}
+                            </span>
+                            <span className="font-grotesk font-semibold">
+                              {currentSizeObj.pricePrefixAr && isAr
+                                ? `${currentSizeObj.pricePrefixAr} `
+                                : ''}
+                              {currentSizeObj.price} {isAr ? 'ريال' : 'SAR'}
+                            </span>
+                          </div>
+
+                          <div className="flex justify-between py-1.5 border-b border-[#9B8BA4]/15">
+                            <span className="text-[#2E2433]/70">
+                              {isAr ? 'النكهة والحشوة:' : 'Flavor & Filling:'}
+                            </span>
+                            <span className="font-medium text-end">
+                              {isAr
+                                ? `${FLAVORS.find((f) => f.id === selectedFlavorId)?.ar} • ${
+                                    FILLINGS.find((f) => f.id === selectedFillingId)?.ar
+                                  } + تشيز`
+                                : `${FLAVORS.find((f) => f.id === selectedFlavorId)?.en} • ${
+                                    FILLINGS.find((f) => f.id === selectedFillingId)?.en
+                                  } + Cheese`}
+                            </span>
+                          </div>
+
+                          {(roseCount > 0 || selectedAddonIds.length > 0) && (
+                            <div className="py-1.5 border-b border-[#9B8BA4]/15">
+                              <span className="text-[#2E2433]/70 block mb-1.5">
+                                {isAr ? 'الإضافات المختارة:' : 'Selected Add-ons:'}
+                              </span>
+                              <ul className="space-y-1 text-xs">
+                                {roseCount > 0 && (
+                                  <li className="flex justify-between text-[#5A4663]">
+                                    <span>
+                                      • {isAr ? `الورد (${roseCount} حبة)` : `Roses (${roseCount})`}
+                                    </span>
+                                    <span className="font-grotesk font-semibold">
+                                      +{roseCount * 7} {isAr ? 'ريال' : 'SAR'}
+                                    </span>
+                                  </li>
+                                )}
+                                {selectedAddonIds.map((id) => {
+                                  const a = ADD_ONS.find((item) => item.id === id);
+                                  if (!a) return null;
+                                  return (
+                                    <li key={id} className="flex justify-between text-[#5A4663]">
+                                      <span>• {isAr ? a.ar : a.en}</span>
+                                      <span className="font-grotesk font-semibold">
+                                        {a.price > 0
+                                          ? `+${a.price} ${isAr ? 'ريال' : 'SAR'}`
+                                          : isAr
+                                          ? 'حسب الطلب'
+                                          : 'Quoted'}
+                                      </span>
+                                    </li>
+                                  );
+                                })}
+                              </ul>
+                            </div>
+                          )}
+                        </div>
+
+                        <div className="p-4 rounded-2xl bg-[#F2EEF4] border border-[#C8A464]/40 flex items-center justify-between">
+                          <div>
+                            <span className="text-xs text-[#5A4663] block">
+                              {hasVariableAddon || currentSizeObj.type === 'cake'
+                                ? isAr
+                                  ? 'الإجمالي التقديري المبدئي'
+                                  : 'Estimated Starting Total'
+                                : isAr
+                                ? 'الإجمالي النهائي'
+                                : 'Total Price'}
+                            </span>
+                            <span className="text-[11px] text-[#2E2433]/65">
+                              {isAr ? 'الحجز قبل ٣ أيام على الأقل' : 'Requires 3 days advance notice'}
+                            </span>
+                          </div>
+                          <div className="font-grotesk text-2xl sm:text-3xl font-bold text-[#2E2433]">
+                            {customizerTotal}{' '}
+                            <span className="text-sm font-normal text-[#5A4663]">
+                              {isAr ? 'ريال' : 'SAR'}
+                            </span>
+                          </div>
+                        </div>
+
+                        <button
+                          type="button"
+                          onClick={handleAddCustomCakeToCart}
+                          className="w-full py-3.5 px-6 rounded-full bg-[#5A4663] hover:bg-[#46354E] text-white font-semibold text-sm sm:text-base shadow-md shadow-[#5A4663]/20 border border-[#C8A464]/50 transition-all active:scale-[0.98] flex items-center justify-center gap-2"
+                        >
+                          {customizerFeedback ? (
+                            <>
+                              <Icon name="check" className="w-5 h-5 text-[#F5E6C8]" />
+                              <span>
+                                {isAr ? 'تمت الإضافة إلى سلة الطلب!' : 'Added to Your Order Bag!'}
+                              </span>
+                            </>
+                          ) : (
+                            <>
+                              <Icon name="plus" className="w-5 h-5 text-[#F5E6C8]" />
+                              <span>{isAr ? 'أضف إلى سلة الطلب' : 'Add Custom Cake to Order'}</span>
+                            </>
+                          )}
+                        </button>
+
+                        {cart.length > 0 && (
+                          <button
+                            type="button"
+                            onClick={() => setIsDrawerOpen(true)}
+                            className="w-full py-2.5 px-4 rounded-full bg-[#F2EEF4] hover:bg-[#E7E0EC] text-[#5A4663] text-xs sm:text-sm font-medium border border-[#9B8BA4]/30 transition-colors"
+                          >
+                            {isAr
+                              ? `مراجعة السلة وإرسال الطلب (${cartSummary.totalCount})`
+                              : `Review Bag & Checkout (${cartSummary.totalCount})`}
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  </RevealSection>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* ================================================================
+              4. SECTIONS B & C: FILTERABLE COMPLETE MENU LEDGER
+          ================================================================ */}
+          <section id="full-menu" className="py-14 sm:py-20 px-4 sm:px-6 bg-[#F2EEF4]/55 border-y border-[#C8A464]/25">
+            <div className="max-w-6xl mx-auto">
+              <RevealSection>
+                <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                  <div>
+                    <span className="text-xs font-grotesk uppercase tracking-[0.22em] text-[#9B8BA4] font-semibold block mb-1.5">
+                      {isAr
+                        ? 'القسم الثاني والثالث • قائمة ميم كيكس المعتمدة'
+                        : 'SECTIONS B & C • CURATED PATISSERIE MENU'}
+                    </span>
+                    <h2 className="font-arabic-serif text-2xl sm:text-4xl font-bold text-[#2E2433]">
+                      {isAr
+                        ? 'الكيكات، السخانات، الميني والبوكسات'
+                        : 'Cakes, Heaters, Minis & Gift Boxes'}
+                    </h2>
+                  </div>
+
+                  <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#FAF8F9] border border-[#C8A464]/40 text-[#5A4663] text-xs sm:text-sm font-medium">
+                    <Icon name="clock" className="w-4 h-4 text-[#C8A464]" />
+                    <span>
+                      {isAr
+                        ? 'مدة الحجز المسبق لأصناف المنيو: قبل يومين على الأقل'
+                        : 'Menu Items Advance Booking: At least 2 days prior'}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 mb-8">
+                  <div className="flex flex-wrap items-center gap-2">
+                    {[
+                      { id: 'all', ar: 'الكل (25 صنف)', en: 'All Items (25)' },
+                      {
+                        id: 'cakes-heaters',
+                        ar: 'الكيكات والسخانات',
+                        en: 'Cakes & Heaters',
+                      },
+                      {
+                        id: 'minis-cups',
+                        ar: 'الميني والكاسات',
+                        en: 'Minis & Cups',
+                      },
+                      {
+                        id: 'boxes-treats',
+                        ar: 'البوكسات والحلويات',
+                        en: 'Boxes & Treats',
+                      },
+                    ].map((tab) => {
+                      const active = activeCategory === tab.id;
+                      return (
+                        <button
+                          key={tab.id}
+                          type="button"
+                          onClick={() => setActiveCategory(tab.id)}
+                          className={`px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold border transition-all ${
+                            active
+                              ? 'bg-[#9B8BA4] text-white border-[#9B8BA4] shadow-sm'
+                              : 'bg-[#FAF8F9] text-[#2E2433] border-[#C8A464]/35 hover:border-[#9B8BA4]'
+                          }`}
+                        >
+                          {isAr ? tab.ar : tab.en}
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  <div className="relative w-full md:w-72">
+                    <span
+                      className={`text-[#9B8BA4] absolute top-1/2 -translate-y-1/2 ${
+                        isAr ? 'right-3.5' : 'left-3.5'
+                      }`}
+                    >
+                      <Icon name="search" className="w-4 h-4" />
+                    </span>
+                    <input
+                      type="text"
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      placeholder={isAr ? 'ابحث في المنيو (زعفران، تمر...)' : 'Search menu...'}
+                      className={`w-full py-2.5 rounded-full bg-[#FAF8F9] border border-[#C8A464]/40 focus:border-[#9B8BA4] focus:outline-none text-xs sm:text-sm ${
+                        isAr ? 'pr-10 pl-4' : 'pl-10 pr-4'
+                      }`}
+                    />
+                  </div>
+                </div>
+              </RevealSection>
+
+              {filteredMenu.length === 0 ? (
+                <div className="text-center py-12 bg-[#FAF8F9] rounded-3xl border border-[#C8A464]/30">
+                  <p className="text-sm text-[#2E2433]/70">
+                    {isAr
+                      ? 'لا توجد أصناف مطابقة لبحثك. جرّب كلمة أخرى.'
+                      : 'No menu items match your search.'}
+                  </p>
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+                  {filteredMenu.map((item, idx) => {
+                    const activeVarId = item.variants
+                      ? selectedVariants[item.id] || item.variants[0].id
+                      : null;
+                    const activePrice = item.variants
+                      ? item.variants.find((v) => v.id === activeVarId)?.price
+                      : item.price;
+
+                    return (
+                      <RevealSection key={item.id} delay={(idx % 4) * 50}>
+                        <div className="h-full bg-[#FAF8F9] rounded-2xl p-5 border border-[#C8A464]/35 hover:border-[#9B8BA4] transition-all flex flex-col justify-between shadow-sm hover:shadow-md">
+                          <div>
+                            <div className="flex items-start justify-between gap-3">
+                              <div>
+                                <h3 className="font-bold text-base sm:text-lg text-[#2E2433] leading-snug">
+                                  {isAr ? item.ar : item.en}
+                                </h3>
+                                <span className="text-[11px] font-english-serif italic text-[#9B8BA4] block mt-0.5">
+                                  {isAr ? item.en : item.ar}
+                                </span>
+                              </div>
+
+                              <div className="shrink-0 px-3 py-1 rounded-full bg-[#F2EEF4] border border-[#C8A464]/50 font-grotesk font-bold text-sm sm:text-base text-[#5A4663]">
+                                {activePrice} {isAr ? 'ريال' : 'SAR'}
+                              </div>
+                            </div>
+
+                            <p className="mt-2.5 text-xs sm:text-sm text-[#2E2433]/70 leading-relaxed">
+                              {isAr ? item.descAr : item.descEn}
+                            </p>
+                          </div>
+
+                          <div className="mt-4 pt-3.5 border-t border-[#9B8BA4]/15 flex items-center justify-between gap-3">
+                            {item.variants ? (
+                              <div className="inline-flex p-1 rounded-full bg-[#F2EEF4] border border-[#9B8BA4]/25">
+                                {item.variants.map((v) => {
+                                  const isSelected = activeVarId === v.id;
+                                  return (
+                                    <button
+                                      key={v.id}
+                                      type="button"
+                                      onClick={() =>
+                                        setSelectedVariants((prev) => ({
+                                          ...prev,
+                                          [item.id]: v.id,
+                                        }))
+                                      }
+                                      className={`px-3 py-1 rounded-full text-xs font-semibold transition-all ${
+                                        isSelected
+                                          ? 'bg-[#C8A464] text-white shadow-xs'
+                                          : 'text-[#2E2433]/75 hover:text-[#2E2433]'
+                                      }`}
+                                    >
+                                      {isAr ? `${v.ar} (${v.price})` : `${v.en} (${v.price})`}
+                                    </button>
+                                  );
+                                })}
+                              </div>
+                            ) : (
+                              <span className="text-[11px] text-[#9B8BA4] font-medium">
+                                {isAr ? 'حجز قبل يومين' : '2 days notice'}
+                              </span>
+                            )}
+
+                            <button
+                              type="button"
+                              onClick={() => handleAddMenuItem(item)}
+                              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#5A4663] hover:bg-[#46354E] text-white text-xs font-semibold transition-all active:scale-95 shrink-0"
+                            >
+                              <Icon name="plus" className="w-3.5 h-3.5 text-[#F5E6C8]" />
+                              <span>{isAr ? 'أضف للسلة' : 'Add'}</span>
+                            </button>
+                          </div>
+                        </div>
+                      </RevealSection>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          </section>
+
+          {/* ================================================================
+              5. VERIFIED BOOKING & PAYMENT POLICIES BANNER
+          ================================================================ */}
+          <section id="policies" className="py-14 sm:py-20 px-4 sm:px-6">
+            <div className="max-w-5xl mx-auto">
+              <RevealSection>
+                <div className="rounded-3xl bg-[#9B8BA4] text-white p-6 sm:p-10 relative overflow-hidden shadow-xl shadow-[#9B8BA4]/20 border border-[#C8A464]/50">
+                  <ButterflyOrnament className="w-20 h-20 text-white/15 absolute -bottom-3 -left-3 pointer-events-none" />
+
+                  <div className="text-center max-w-2xl mx-auto mb-8">
+                    <span className="text-xs font-grotesk uppercase tracking-[0.25em] text-[#F5E6C8] block mb-2">
+                      {isAr ? 'شروط الحجز والاعتماد' : 'ATELIER ORDERING GUIDELINES'}
+                    </span>
+                    <h2 className="font-arabic-serif text-2xl sm:text-3xl font-bold">
+                      {isAr
+                        ? 'سياسة الطلب والحجز المسبق في ميم كيكس'
+                        : 'MEEM CAKES Booking & Confirmation Policies'}
+                    </h2>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 relative z-10">
+                    <div className="bg-white/12 backdrop-blur-xs rounded-2xl p-5 border border-white/20">
+                      <div className="w-9 h-9 rounded-full bg-[#C8A464] text-[#2E2433] font-grotesk font-bold flex items-center justify-center mb-3.5">
+                        01
+                      </div>
+                      <h3 className="font-bold text-base mb-1.5">
+                        {isAr
+                          ? 'الكيك الخاص واللنش بوكس'
+                          : 'Custom Cakes & Lunch Box'}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-white/90 leading-relaxed">
+                        {isAr
+                          ? 'مدة الحجز المسبق للكيك الخاص واللنش بوكس كيك: الطلب قبل ٣ أيام على الأقل لضمان دقة التفاصيل.'
+                          : 'Advance booking for custom cakes and lunch-box cakes requires ordering at least 3 days in advance.'}
+                      </p>
+                    </div>
+
+                    <div className="bg-white/12 backdrop-blur-xs rounded-2xl p-5 border border-white/20">
+                      <div className="w-9 h-9 rounded-full bg-[#C8A464] text-[#2E2433] font-grotesk font-bold flex items-center justify-center mb-3.5">
+                        02
+                      </div>
+                      <h3 className="font-bold text-base mb-1.5">
+                        {isAr ? 'بقية أصناف المنيو' : 'All Other Menu Items'}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-white/90 leading-relaxed">
+                        {isAr
+                          ? 'مدة الحجز المسبق للكيكات، السخانات، الميني والبوكسات: الطلب قبل يومين على الأقل.'
+                          : 'Advance booking for signature cakes, heaters, minis, and boxes requires ordering at least 2 days in advance.'}
+                      </p>
+                    </div>
+
+                    <div className="bg-white/12 backdrop-blur-xs rounded-2xl p-5 border border-white/20">
+                      <div className="w-9 h-9 rounded-full bg-[#C8A464] text-[#2E2433] font-grotesk font-bold flex items-center justify-center mb-3.5">
+                        03
+                      </div>
+                      <h3 className="font-bold text-base mb-1.5">
+                        {isAr ? 'اعتماد الطلب والتواصل' : 'Order Confirmation & Contact'}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-white/90 leading-relaxed">
+                        {isAr
+                          ? 'لا يتم اعتماد أي طلب قبل التحويل البنكي. التواصل عبر رسائل واتساب فقط على الرقم 0544443644.'
+                          : 'No order is confirmed prior to bank transfer. WhatsApp messages only at 0544443644.'}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="mt-8 text-center">
+                    <a
+                      href="https://wa.me/966544443644"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#5A4663] hover:bg-[#46354E] text-white font-semibold text-sm border border-[#C8A464]/60 shadow-lg transition-all"
+                    >
+                      <Icon name="message" className="w-4 h-4 text-[#F5E6C8]" />
+                      <span>
+                        {isAr
+                          ? 'تواصل عبر واتساب (استقبال الرسائل فقط): 0544443644'
+                          : 'Message on WhatsApp (Messages Only): 0544443644'}
+                      </span>
+                    </a>
+                  </div>
+                </div>
+              </RevealSection>
+            </div>
+          </section>
+
+          {/* ================================================================
+              6. FOOTER WITH VERIFIED SOCIAL HANDLES & DEDICATION CREDIT
+          ================================================================ */}
+          <footer className="bg-[#9B8BA4] text-white pt-2 pb-12 relative">
+            <ScallopedLavenderDivider flip={true} />
+
+            <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-8">
+              <div className="flex flex-col md:flex-row items-center justify-between gap-8 pb-8 border-b border-white/20">
+                <MeemCakesCrest light={true} size="md" />
+
+                <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-xs sm:text-sm">
+                  <a
+                    href="https://wa.me/966544443644"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 transition-all"
+                  >
+                    <Icon name="message" className="w-4 h-4 text-[#F5E6C8]" />
+                    <span className="font-grotesk" dir="ltr">
+                      0544443644
+                    </span>
+                    <span className="text-[11px] text-white/80">
+                      {isAr ? '(رسائل فقط)' : '(Messages Only)'}
+                    </span>
+                  </a>
+
+                  <a
+                    href="https://www.instagram.com/_manorr/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 transition-all"
+                  >
+                    <span className="font-semibold">Instagram:</span>
+                    <span className="font-grotesk" dir="ltr">
+                      @_manorr
+                    </span>
+                  </a>
+
+                  <a
+                    href="https://www.snapchat.com/add/manoor.f"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 transition-all"
+                  >
+                    <span className="font-semibold">Snapchat:</span>
+                    <span className="font-grotesk" dir="ltr">
+                      manoor.f
+                    </span>
+                  </a>
+                </div>
+              </div>
+
+              <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/85">
+                <div className="flex items-center gap-2">
+                  <Icon name="pin" className="w-3.5 h-3.5 text-[#F5E6C8]" />
+                  <span>
+                    {isAr
+                      ? 'المملكة العربية السعودية — الرياض'
+                      : 'Riyadh, Kingdom of Saudi Arabia'}
+                  </span>
+                </div>
+
+                <div className="font-english-serif italic text-[#F5E6C8]">
+                  MEEM CAKES — Quality Before Anything Else
+                </div>
+              </div>
+
+              {/* Dedication Credit: Matal Studio */}
+              <div className="mt-6 pt-4 border-t border-white/15 text-center text-xs sm:text-sm text-white/95">
+                {isAr ? (
+                  <p>
+                    هذا الموقع اهداء من{' '}
+                    <a
+                      href="https://matal-studio.work.gd"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[#FDE047] hover:text-[#FEF08A] font-bold underline decoration-[#FDE047]/60 underline-offset-4 transition-colors"
+                    >
+                      استوديو مَطَلّ
+                    </a>
+                  </p>
+                ) : (
+                  <p>
+                    This website is a gift from{' '}
+                    <a
+                      href="https://matal-studio.work.gd"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[#FDE047] hover:text-[#FEF08A] font-bold underline decoration-[#FDE047]/60 underline-offset-4 transition-colors"
+                    >
+                      Matal Studio (استوديو مَطَلّ)
+                    </a>
+                  </p>
+                )}
+              </div>
+            </div>
+          </footer>
+
+          {/* ================================================================
+              7. FLOATING TOAST & MOBILE CART BAR
+          ================================================================ */}
+          {addedItemToast && (
+            <div className="fixed bottom-20 sm:bottom-6 left-1/2 -translate-x-1/2 z-40 px-5 py-2.5 rounded-full bg-[#2E2433] text-white text-xs sm:text-sm font-medium shadow-xl border border-[#C8A464]/60 flex items-center gap-2 animate-bounce">
+              <Icon name="check" className="w-4 h-4 text-[#C8A464]" />
+              <span>
+                {isAr ? `تمت إضافة "${addedItemToast}" للسلة` : `Added "${addedItemToast}"`}
+              </span>
+            </div>
+          )}
+
+          {cartSummary.totalCount > 0 && !isDrawerOpen && (
+            <div className="fixed bottom-4 inset-x-4 sm:inset-x-auto sm:right-6 z-40">
+              <button
+                type="button"
+                onClick={() => setIsDrawerOpen(true)}
+                className="w-full sm:w-auto flex items-center justify-between gap-4 px-5 py-3.5 rounded-full bg-[#5A4663] hover:bg-[#46354E] text-white shadow-2xl border border-[#C8A464] transition-all"
+              >
+                <div className="flex items-center gap-2.5">
+                  <span className="w-6 h-6 rounded-full bg-[#C8A464] text-[#2E2433] font-grotesk font-bold text-xs flex items-center justify-center">
+                    {cartSummary.totalCount}
+                  </span>
+                  <span className="text-sm font-semibold">
+                    {isAr ? 'إتمام الطلب عبر واتساب' : 'Complete WhatsApp Order'}
+                  </span>
+                </div>
+                <span className="font-grotesk font-bold text-sm text-[#F5E6C8]">
+                  {cartSummary.totalAmount} {isAr ? 'ريال' : 'SAR'}
+                </span>
+              </button>
+            </div>
+          )}
+
+          {/* ================================================================
+              8. SLIDE-OVER WHATSAPP CHECKOUT DRAWER
+          ================================================================ */}
+          {isDrawerOpen && (
+            <div className="fixed inset-0 z-50 flex justify-end bg-[#2E2433]/50 backdrop-blur-xs">
+              <div
+                className="fixed inset-0"
+                onClick={() => setIsDrawerOpen(false)}
+              />
+              <div className="relative w-full max-w-md bg-[#FAF8F9] h-full shadow-2xl flex flex-col z-10 border-s border-[#C8A464]/40">
+                <div className="bg-[#9B8BA4] text-white p-5 flex items-center justify-between">
+                  <div className="flex items-center gap-2.5">
+                    <Icon name="bag" className="w-5 h-5 text-[#F5E6C8]" />
+                    <div>
+                      <h3 className="font-bold text-base sm:text-lg">
+                        {isAr ? 'سلة طلبات ميم كيكس' : 'MEEM CAKES Order Bag'}
+                      </h3>
+                      <span className="text-[11px] text-white/90 block">
+                        {isAr
+                          ? 'الرياض • واتساب (رسائل فقط): 0544443644'
+                          : 'Riyadh • WhatsApp (Messages Only): 0544443644'}
+                      </span>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setIsDrawerOpen(false)}
+                    aria-label="Close Cart"
+                    className="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center"
+                  >
+                    <Icon name="x" className="w-4 h-4" />
+                  </button>
+                </div>
+
+                <div className="flex-1 overflow-y-auto p-5 space-y-5">
+                  {cart.length === 0 ? (
+                    <div className="text-center py-16 space-y-3">
+                      <ButterflyOrnament className="w-14 h-14 text-[#9B8BA4]/45 mx-auto" />
+                      <p className="font-bold text-base text-[#2E2433]">
+                        {isAr ? 'سلة الطلب فارغة حالياً' : 'Your order bag is empty'}
+                      </p>
+                      <p className="text-xs text-[#2E2433]/65 max-w-xs mx-auto">
+                        {isAr
+                          ? 'اختر من مصمم الكيك الخاص واللنش بوكس أو أضف من أصناف المنيو الفاخرة.'
+                          : 'Design your custom cake or explore our patisserie menu to start your order.'}
+                      </p>
+                    </div>
+                  ) : (
+                    <>
+                      <div className="p-3.5 rounded-2xl bg-[#F2EEF4] border border-[#C8A464]/45 text-xs space-y-1.5">
+                        <div className="flex items-center gap-2 font-bold text-[#5A4663]">
+                          <Icon name="calendar" className="w-4 h-4 text-[#9B8BA4]" />
+                          <span>
+                            {cartSummary.maxLeadDays === 3
+                              ? isAr
+                                ? 'تنبيه الحجز: طلبك يتضمن كيك خاص/لنش بوكس (يتطلب الحجز قبل ٣ أيام على الأقل).'
+                                : 'Notice: Your order includes Custom/Lunch-Box Cake (requires at least 3 days advance notice).'
+                              : isAr
+                              ? 'تنبيه الحجز: طلبك يتطلب الحجز قبل يومين على الأقل.'
+                              : 'Notice: Your order requires at least 2 days advance notice.'}
+                          </span>
+                        </div>
+                        <p className="text-[#2E2433]/75">
+                          {isAr
+                            ? '• لا يتم اعتماد أي طلب قبل التحويل البنكي.'
+                            : '• Orders are confirmed only after bank transfer.'}
+                        </p>
+                      </div>
+
+                      <div className="space-y-3">
+                        {cart.map((item) => (
+                          <div
+                            key={item.uid}
+                            className="p-3.5 rounded-2xl bg-white border border-[#9B8BA4]/25 shadow-2xs"
+                          >
+                            <div className="flex items-start justify-between gap-2">
+                              <div>
+                                <h4 className="font-bold text-sm text-[#2E2433]">
+                                  {isAr ? item.titleAr : item.titleEn}
+                                </h4>
+                                <span className="font-grotesk text-xs font-semibold text-[#9B8BA4]">
+                                  {item.unitPrice * item.quantity} {isAr ? 'ريال' : 'SAR'}
+                                </span>
+                              </div>
+
+                              <button
+                                type="button"
+                                onClick={() => removeCartItem(item.uid)}
+                                aria-label="Remove item"
+                                className="text-[#2E2433]/40 hover:text-red-600 p-1"
+                              >
+                                <Icon name="trash" className="w-4 h-4" />
+                              </button>
+                            </div>
+
+                            {item.detailsAr.length > 0 && (
+                              <ul className="mt-2 pt-2 border-t border-[#9B8BA4]/15 space-y-0.5 text-[11px] text-[#2E2433]/75">
+                                {(isAr ? item.detailsAr : item.detailsEn).map((line, i) => (
+                                  <li key={i}>• {line}</li>
+                                ))}
+                              </ul>
+                            )}
+
+                            <div className="mt-3 flex items-center justify-end gap-2">
+                              <button
+                                type="button"
+                                onClick={() => updateCartQuantity(item.uid, -1)}
+                                className="w-7 h-7 rounded-full bg-[#F2EEF4] hover:bg-[#E4DCE9] flex items-center justify-center text-[#2E2433]"
+                              >
+                                <Icon name="minus" className="w-3.5 h-3.5" />
+                              </button>
+                              <span className="font-grotesk font-bold text-xs w-6 text-center">
+                                {item.quantity}
+                              </span>
+                              <button
+                                type="button"
+                                onClick={() => updateCartQuantity(item.uid, 1)}
+                                className="w-7 h-7 rounded-full bg-[#9B8BA4] text-white flex items-center justify-center"
+                              >
+                                <Icon name="plus" className="w-3.5 h-3.5" />
+                              </button>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+
+                      <div className="space-y-3 pt-2 border-t border-[#C8A464]/30">
+                        <h4 className="font-bold text-xs uppercase tracking-wider text-[#5A4663]">
+                          {isAr ? 'بيانات المناسبة والتوصيل (الرياض)' : 'Event & Riyadh Delivery Info'}
+                        </h4>
+
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                          <div>
+                            <label className="block text-[11px] font-medium text-[#2E2433]/75 mb-1">
+                              {isAr ? 'الاسم الكريم:' : 'Your Name:'}
+                            </label>
+                            <input
+                              type="text"
+                              value={customerName}
+                              onChange={(e) => setCustomerName(e.target.value)}
+                              placeholder={isAr ? 'الاسم' : 'Name'}
+                              className="w-full px-3 py-2 rounded-xl bg-white border border-[#9B8BA4]/30 text-xs focus:border-[#C8A464] focus:outline-none"
+                            />
+                          </div>
+
+                          <div>
+                            <label className="block text-[11px] font-medium text-[#2E2433]/75 mb-1">
+                              {isAr ? 'تاريخ الاستلام المطلوب:' : 'Preferred Date:'}
+                            </label>
+                            <input
+                              type="date"
+                              min={minBookingDate}
+                              value={deliveryDate}
+                              onChange={(e) => setDeliveryDate(e.target.value)}
+                              className="w-full px-3 py-2 rounded-xl bg-white border border-[#9B8BA4]/30 text-xs focus:border-[#C8A464] focus:outline-none font-grotesk"
+                            />
+                          </div>
+                        </div>
+
+                        <div>
+                          <label className="block text-[11px] font-medium text-[#2E2433]/75 mb-1">
+                            {isAr ? 'الحي في الرياض:' : 'Riyadh District:'}
+                          </label>
+                          <input
+                            type="text"
+                            value={deliveryDistrict}
+                            onChange={(e) => setDeliveryDistrict(e.target.value)}
+                            placeholder={isAr ? 'مثال: حي الياسمين / النرجس / العليا' : 'e.g., Al Yasmin, Riyadh'}
+                            className="w-full px-3 py-2 rounded-xl bg-white border border-[#9B8BA4]/30 text-xs focus:border-[#C8A464] focus:outline-none"
+                          />
+                        </div>
+
+                        <div>
+                          <label className="block text-[11px] font-medium text-[#2E2433]/75 mb-1">
+                            {isAr ? 'ملاحظات إضافية للطلب (اختياري):' : 'Additional Notes (Optional):'}
+                          </label>
+                          <textarea
+                            rows={2}
+                            value={generalNotes}
+                            onChange={(e) => setGeneralNotes(e.target.value)}
+                            placeholder={
+                              isAr
+                                ? 'أي تفاصيل إضافية تود إخبارنا بها...'
+                                : 'Any special requests...'
+                            }
+                            className="w-full px-3 py-2 rounded-xl bg-white border border-[#9B8BA4]/30 text-xs focus:border-[#C8A464] focus:outline-none resize-none"
+                          />
+                        </div>
+                      </div>
+                    </>
+                  )}
+                </div>
+
+                {cart.length > 0 && (
+                  <div className="p-5 bg-[#F2EEF4] border-t border-[#C8A464]/40 space-y-3">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <span className="text-xs font-medium text-[#2E2433]/75 block">
+                          {isAr ? 'الإجمالي التقديري' : 'Estimated Total'}
+                        </span>
+                        {cartSummary.anyVariable && (
+                          <span className="text-[10px] text-[#9B8BA4]">
+                            {isAr
+                              ? '* قابل للتعديل حسب التفاصيل الإضافية'
+                              : '* Subject to custom detail confirmation'}
+                          </span>
+                        )}
+                      </div>
+                      <span className="font-grotesk text-2xl font-bold text-[#2E2433]">
+                        {cartSummary.totalAmount} {isAr ? 'ريال' : 'SAR'}
+                      </span>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={handleSendWhatsAppOrder}
+                      className="w-full py-3.5 px-5 rounded-full bg-[#5A4663] hover:bg-[#46354E] text-white font-semibold text-sm shadow-lg border border-[#C8A464]/60 transition-all flex items-center justify-center gap-2"
+                    >
+                      <Icon name="message" className="w-4 h-4 text-[#F5E6C8]" />
+                      <span>
+                        {isAr ? 'إرسال الطلب عبر واتساب (0544443644)' : 'Send Order via WhatsApp'}
+                      </span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={handleCopyOrder}
+                      className="w-full py-2 px-4 rounded-full bg-white hover:bg-[#FAF8F9] text-[#5A4663] text-xs font-medium border border-[#9B8BA4]/30 flex items-center justify-center gap-1.5 transition-colors"
+                    >
+                      {copiedOrderText ? (
+                        <>
+                          <Icon name="check" className="w-3.5 h-3.5 text-emerald-600" />
+                          <span>{isAr ? 'تم نسخ نص الطلب!' : 'Order Summary Copied!'}</span>
+                        </>
+                      ) : (
+                        <>
+                          <Icon name="copy" className="w-3.5 h-3.5" />
+                          <span>{isAr ? 'نسخ ملخص الطلب' : 'Copy Order Summary'}</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>
